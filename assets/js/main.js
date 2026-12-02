@@ -30,16 +30,10 @@
     document.head.appendChild(apple);
 
     document.querySelectorAll('.site-logo').forEach((logo) => {
-      if (document.body.classList.contains('home-page')) { logo.querySelectorAll('.site-logo__mark').forEach(mark => mark.remove()); return; }
-      if (logo.querySelector('.site-logo__mark')) return;
-      const mark = document.createElement('img');
-      mark.className = 'site-logo__mark';
-      mark.src = INJU_SYMBOL_URL;
-      mark.alt = '';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.decoding = 'async';
-      mark.loading = 'eager';
-      logo.prepend(mark);
+      logo.innerHTML = '<b>PARK JAEYOUNG</b>';
+      logo.setAttribute('aria-label','PARK JAEYOUNG 홈');
+      const b=logo.querySelector('b');
+      b.style.cssText='font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(17px,1.5vw,19px);font-weight:600;letter-spacing:-.045em;line-height:1.2;color:#111';
     });
   };
   applyBrandSymbol();
@@ -58,19 +52,10 @@
   });
 
   const introItems = [
-    ['career.html', '걸어온 길'],
-    ['resume.html', '이력'],
-    ['business.html', '사업체'],
-    ['capabilities.html', '잘하는 일']
+    ['career.html', '걸어온 길'], ['resume.html', '이력'], ['business.html', '사업체'], ['capabilities.html', '잘하는 일'], ['current.html', '현재 하고 있는 일'], ['partners.html', '함께한 기업']
   ];
-
   const items = [
-    ['current.html', '현재 하고 있는 일'],
-    ['research.html', '연구'],
-    ['projects.html', '포트폴리오'],
-    ['partners.html', '함께한 기업'],
-    ['collaborate.html', '함께하는 방법'],
-    ['contact.html', '문의하기']
+    ['projects.html', '프로젝트'], ['side-projects.html', '개인 프로젝트'], ['research.html', '연구'], ['journal.html', '저널'], ['contact.html', '문의']
   ];
 
   const nav = document.querySelector('.site-nav');
@@ -178,8 +163,7 @@
     overlay.innerHTML = `
       <div class="mobile-menu-overlay__head">
         <a class="mobile-menu-overlay__brand" href="index.html">
-          <img src="${INJU_SYMBOL_URL}" alt="" aria-hidden="true">
-          <strong>朴宰瑩</strong>
+          <strong>PARK JAEYOUNG</strong>
         </a>
         <button class="mobile-menu-close" type="button" aria-label="메뉴 닫기"></button>
       </div>
