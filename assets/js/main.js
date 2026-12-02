@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-3');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-4');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -37,6 +37,7 @@
     });
   };
   applyBrandSymbol();
+  document.querySelectorAll('.footer__brand').forEach(el=>{el.innerHTML='<b>PARK JAEYOUNG</b>'});
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
