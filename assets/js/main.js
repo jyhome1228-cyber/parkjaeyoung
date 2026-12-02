@@ -325,11 +325,12 @@
     }
   };
   loadBrandLogo();
-  if(path==='research-company-perception.html'){
+  if(path==='research-company-perception.html'||path==='research-library.html'){
     const link=nav?.querySelector('a[href="research.html"]');
     link?.classList.add('is-current');
   }
   if(path==='journal-article.html')nav?.querySelector('a[href="journal.html"]')?.classList.add('is-current');
+  if(/^project-(bramer|elevos|ninestock|90min-labs)\.html$/.test(path))nav?.querySelector('a[href="side-projects.html"]')?.classList.add('is-current');
   const startMotion=()=>{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const main=document.querySelector('main');
@@ -339,7 +340,7 @@
       if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}
     }),{threshold:0.08});
     document.querySelectorAll('.renew-card,.renew-visual,.archive-item,.focus-card,.story-chapter').forEach(el=>{
-      if(el.getBoundingClientRect().top<innerHeight)return;
+      if(el.hidden||el.getBoundingClientRect().top<innerHeight)return;
       el.classList.add('pj-reveal');observer.observe(el);
     });
   };
