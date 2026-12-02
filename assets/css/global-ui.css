@@ -635,3 +635,21 @@ dd,
 .footer__brand b{font-size:16px;letter-spacing:-.035em}
 .footer__brand span{display:none}
 @media(max-width:620px){.renew-grid{gap:12px}.renew-card{min-height:180px}.renew-intro h1{letter-spacing:-.045em}.home-renewal .focus-card{padding:20px}}
+
+/* Compact typography — user preference: Pretendard, tracking -3% */
+body,body *:not(svg):not(svg *){font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif!important;letter-spacing:-.03em!important}
+:root{--fs-display:34px;--fs-h1:32px;--fs-h2:26px;--fs-h3:21px;--fs-body:16px;--fs-body-lg:17px;--fs-body-sm:15px}
+.shell{width:min(calc(100% - 48px),1440px)!important;max-width:1440px;min-width:0;margin-inline:auto!important}
+.site-header__inner{display:flex;justify-content:space-between;gap:24px}
+.site-header .site-nav{min-width:0;gap:clamp(14px,2vw,28px)}
+.site-logo{flex-shrink:0}
+main .renew-intro,main .project-intro{padding:64px 0 36px!important}
+main h1,main .renew-intro h1{font-size:clamp(27px,2.4vw,36px)!important;font-weight:550!important;line-height:1.35!important;margin-bottom:16px}
+main h2,main .renew-section h2{font-size:clamp(22px,1.8vw,28px)!important;font-weight:550!important;line-height:1.4!important}
+main h3,main .renew-card h3{font-size:clamp(18px,1.4vw,22px)!important;font-weight:550!important;line-height:1.4!important}
+main .renew-intro p{font-size:16px!important;line-height:1.7}
+main .renew-section{padding:64px 0}
+.project-gallery-cover span{font-size:22px!important;font-weight:550}
+.pj-splash__message p{font-size:clamp(22px,2.4vw,34px)!important}
+@media(max-width:900px){.site-header__inner{gap:0}.shell{width:calc(100% - 32px)!important}}
+@media(max-width:620px){main .renew-intro,main .project-intro{padding:40px 0 24px!important}main .renew-section{padding:44px 0}main h1,main .renew-intro h1{font-size:27px!important}main h2,main .renew-section h2{font-size:22px!important}main h3,main .renew-card h3{font-size:19px!important}}
