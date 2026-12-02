@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-4');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-5');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -33,7 +33,7 @@
       logo.innerHTML = '<b>PARK JAEYOUNG</b>';
       logo.setAttribute('aria-label','PARK JAEYOUNG 홈');
       const b=logo.querySelector('b');
-      b.style.cssText='font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(17px,1.5vw,19px);font-weight:600;letter-spacing:-.045em;line-height:1.2;color:#111';
+      b.style.cssText='font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(17px,1.5vw,19px);font-weight:600;letter-spacing:-.03em;line-height:1.2;color:#111';
     });
   };
   applyBrandSymbol();
