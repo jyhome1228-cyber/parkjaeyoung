@@ -11,7 +11,7 @@
   <div class="admin-app">
     <aside class="admin-sidebar">
       <a class="admin-brand" href="admin.html">
-        <strong>朴宰瑩</strong>
+        <strong>PARK JAEYOUNG</strong>
         <span>ADMIN</span>
       </a>
 
@@ -37,7 +37,7 @@
         <button class="admin-nav__item" type="button" data-view="profile">
           <span>프로필 · 기본정보</span><em>07</em>
         </button>
-      </nav>
+      <button class="admin-nav__item" type="button" data-view="side"><span>개인 프로젝트</span></button><button class="admin-nav__item" type="button" data-view="journal"><span>저널</span></button></nav>
 
       <div class="admin-sidebar__foot">
         <a href="index.html" target="_blank" rel="noopener">사이트 보기 ↗</a>
@@ -161,23 +161,9 @@
         </div>
       </section>
 
-      <section class="admin-view" data-panel="portfolio">
-        <div class="admin-coming">
-          <span>PORTFOLIO MANAGER</span>
-          <h2>포트폴리오 관리</h2>
-          <p>프로젝트 썸네일, 카테고리, 설명, 링크, 공개 여부를 관리하는 영역으로 연결할 예정입니다.</p>
-          <div class="admin-coming__tags"><b>썸네일</b><b>카테고리</b><b>공개상태</b><b>정렬</b></div>
-        </div>
-      </section>
+      <section class="admin-view" data-panel="portfolio"><div class="admin-workspace"><div class="admin-list-pane"><div class="admin-pane-head"><h2>프로젝트</h2><button type="button" class="admin-icon-button" data-archive-add="portfolio" aria-label="항목 추가">＋</button></div><div data-archive-list="portfolio"></div></div><div class="admin-editor-pane" data-archive-editor="portfolio"><p>항목을 선택하거나 추가하세요.</p></div></div></section>
 
-      <section class="admin-view" data-panel="research">
-        <div class="admin-coming">
-          <span>RESEARCH MANAGER</span>
-          <h2>연구 기록 관리</h2>
-          <p>연구 주제, 논문, 학회·발표, 박사과정 기록을 한곳에서 추가하고 정렬할 수 있도록 확장할 예정입니다.</p>
-          <div class="admin-coming__tags"><b>연구주제</b><b>논문</b><b>발표</b><b>연도</b></div>
-        </div>
-      </section>
+      <section class="admin-view" data-panel="research"><div class="admin-workspace"><div class="admin-list-pane"><div class="admin-pane-head"><h2>연구</h2><button type="button" class="admin-icon-button" data-archive-add="research" aria-label="항목 추가">＋</button></div><div data-archive-list="research"></div></div><div class="admin-editor-pane" data-archive-editor="research"><p>항목을 선택하거나 추가하세요.</p></div></div></section>
 
       <section class="admin-view" data-panel="profile">
         <div class="admin-coming">
@@ -187,10 +173,12 @@
           <div class="admin-coming__tags"><b>소개</b><b>프로필</b><b>메뉴</b><b>SEO</b></div>
         </div>
       </section>
-    </main>
+    <section class="admin-view" data-panel="side"><div class="admin-workspace"><div class="admin-list-pane"><div class="admin-pane-head"><h2>개인 프로젝트</h2><button type="button" class="admin-icon-button" data-archive-add="side" aria-label="항목 추가">＋</button></div><div data-archive-list="side"></div></div><div class="admin-editor-pane" data-archive-editor="side"><p>항목을 선택하거나 추가하세요.</p></div></div></section>
+<section class="admin-view" data-panel="journal"><div class="admin-workspace"><div class="admin-list-pane"><div class="admin-pane-head"><h2>저널</h2><button type="button" class="admin-icon-button" data-archive-add="journal" aria-label="항목 추가">＋</button></div><div data-archive-list="journal"></div></div><div class="admin-editor-pane" data-archive-editor="journal"><p>항목을 선택하거나 추가하세요.</p></div></div></section>
+</main>
   </div>
 
   <div class="admin-toast" data-toast role="status" aria-live="polite"></div>
   <script src="assets/js/admin.js?v=20261102-2"></script>
-</body>
+<script src="assets/js/archive-admin.js?v=20261203"></script></body>
 </html>
