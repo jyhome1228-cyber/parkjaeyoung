@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-2');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-3');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -324,4 +324,25 @@
     }
   };
   loadBrandLogo();
+  if(path==='research-company-perception.html'){
+    const link=nav?.querySelector('a[href="research.html"]');
+    link?.classList.add('is-current');
+  }
+  if(path==='journal-article.html')nav?.querySelector('a[href="journal.html"]')?.classList.add('is-current');
+  const startMotion=()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const main=document.querySelector('main');
+    main?.classList.add('pj-page-enter');
+    if(!('IntersectionObserver' in window))return;
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}
+    }),{threshold:0.08});
+    document.querySelectorAll('.renew-card,.renew-visual,.archive-item,.focus-card,.story-chapter').forEach(el=>{
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      el.classList.add('pj-reveal');observer.observe(el);
+    });
+  };
+  const splash=document.getElementById('pj-splash');
+  if(splash){const observer=new MutationObserver(()=>{if(!splash.isConnected){observer.disconnect();startMotion()}});observer.observe(document.body,{childList:true})}
+  else startMotion();
 })();
