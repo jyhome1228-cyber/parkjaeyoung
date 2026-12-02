@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261102-3');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-2');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -52,6 +52,7 @@
   });
 
   const introItems = [
+    ['about.html', '소개 전체 보기'],
     ['career.html', '걸어온 길'], ['resume.html', '이력'], ['business.html', '사업체'], ['capabilities.html', '잘하는 일'], ['current.html', '현재 하고 있는 일'], ['partners.html', '함께한 기업']
   ];
   const items = [
