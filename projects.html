@@ -3,30 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>포트폴리오 · 朴宰瑩 PARK JAEYOUNG</title>
-  <meta name="description" content="박재영의 포트폴리오는 9월부터 공개될 예정입니다.">
+  <title>프로젝트 · PARK JAEYOUNG</title>
+  <meta name="description" content="박재영의 디자인 및 디지털 프로젝트 아카이브">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/identity-v2.css?v=20260820-5">
   <link rel="stylesheet" href="assets/css/global-ui.css?v=20260821-2">
-  <style>
-    .portfolio-coming{min-height:calc(100vh - 104px);display:flex;align-items:center;padding:96px 0 120px}
-    .portfolio-coming__inner{width:100%;padding-top:28px;border-top:1px solid var(--ink)}
-    .portfolio-coming .eyebrow{margin-bottom:20px}
-    .portfolio-coming h1{margin:0;font-size:clamp(30px,3vw,44px);font-weight:500;line-height:1.22;letter-spacing:-.045em}
-    .portfolio-coming p:last-child{max-width:620px;margin-top:20px;font-size:16px;line-height:1.75;color:var(--muted);word-break:keep-all}
-    @media(max-width:760px){.portfolio-coming{min-height:calc(100vh - 76px);padding:64px 0 88px}.portfolio-coming h1{font-size:clamp(28px,8vw,36px)}.portfolio-coming p:last-child{font-size:15px}}
-  </style>
+  <style>.project-intro{padding:clamp(64px,8vw,120px) 0 40px}.project-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}.project-filters button{font:inherit;border:1px solid #ddd;background:white;padding:9px 16px;cursor:pointer}.project-filters button[aria-pressed=true]{background:#111;color:white;border-color:#111}.project-archive{padding-bottom:90px}.project-archive .renew-card{min-height:210px}.project-archive article[hidden]{display:none}.project-archive .renew-card:hover{background:#f5f5f7}</style>
 </head>
 <body class="portfolio-page">
 <header class="site-header" data-header><div class="site-header__inner shell"><a class="site-logo" href="index.html"><b>朴宰瑩</b><span>PARK JAEYOUNG</span></a><nav class="site-nav" aria-label="주요 메뉴"></nav></div></header>
-<main>
-  <section class="portfolio-coming"><div class="shell"><div class="portfolio-coming__inner">
-    <p class="eyebrow">PORTFOLIO</p>
-    <h1>9월부터 공개 예정입니다.</h1>
-    <p>현재 진행 중인 브랜드 기획, 디자인, 웹과 시스템 프로젝트를 정리하고 있습니다. 준비가 끝나는 순서대로 차례로 공개하겠습니다.</p>
-  </div></div></section>
-</main>
+<main><section class="renew-intro project-intro shell"><h1>프로젝트</h1><p>브랜드와 기업을 위해 진행한 디자인 및 디지털 프로젝트를 기록합니다.</p></section><section class="project-archive shell"><div class="project-filters" aria-label="프로젝트 분류"><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="brand" aria-pressed="false">브랜딩</button><button type="button" data-filter="package" aria-pressed="false">패키지</button><button type="button" data-filter="editorial" aria-pressed="false">에디토리얼</button><button type="button" data-filter="digital" aria-pressed="false">디지털</button></div><div class="renew-grid"><article class="renew-card" data-category="package editorial"><div><h3>할리스</h3><p>패키지 · 에디토리얼</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="package"><div><h3>공차코리아</h3><p>브랜드 MD 패키지 디자인</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="digital"><div><h3>동국제약</h3><p>브랜드 웹 콘텐츠 · 제품 상세페이지</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="editorial"><div><h3>한국 딜로이트</h3><p>회사소개서 · 에디토리얼</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="brand package"><div><h3>연세생활건강</h3><p>키즈텐·헬씨드 브랜드 및 패키지</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="brand editorial"><div><h3>국민대학교 명원박물관</h3><p>전시 시각디자인 · 에디토리얼</p></div><span>프로젝트 기록</span></article><article class="renew-card" data-category="digital"><div><h3>메가젠 임플란트</h3><p>심포지엄 웹 콘텐츠 · 페이지 개발</p></div><span>프로젝트 기록</span></article></div><p style="margin-top:32px">작업 이미지와 상세 사례는 공개 가능한 자료부터 순차적으로 추가합니다.</p></section></main>
 <footer class="footer"><div class="footer__inner shell"><div class="footer__brand"><b>朴宰瑩</b><span>PARK JAEYOUNG</span></div><p class="footer__right">© <span data-year></span> PARK JAEYOUNG</p></div></footer>
 <script src="assets/js/main.js"></script>
-</body>
+<script>document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-category]').forEach(x=>x.hidden=b.dataset.filter!=='all'&&!x.dataset.category.split(' ').includes(b.dataset.filter));}));</script></body>
 </html>
