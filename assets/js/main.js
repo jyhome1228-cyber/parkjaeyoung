@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-11');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-12');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -325,7 +325,7 @@
     }
   };
   loadBrandLogo();
-  if(path==='research-company-perception.html'||path==='research-library.html'){
+  if(path==='research-company-perception.html'||path==='research-library.html'||path==='research-bramer.html'){
     const link=nav?.querySelector('a[href="research.html"]');
     link?.classList.add('is-current');
   }
