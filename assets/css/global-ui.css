@@ -754,3 +754,18 @@ main .renew-section{padding:48px 0}
 .editorial-research .renew-intro h1{max-width:900px}
 .editorial-research .renew-section>.text-link,.editorial-research .renew-section>p>.text-link{margin-bottom:16px}
 @media(max-width:760px){.editorial-research .archive-item{display:flex;flex-direction:column;gap:6px}.editorial-research .archive-item__status{text-align:left}.editorial-research .research-topics .focus-card{grid-template-columns:1fr;gap:6px}.editorial-research .renew-section{padding:24px 0}}
+
+/* B11 B12 journal and contact */
+.editorial-journal .renew-section{padding:16px 0 48px}
+.editorial-journal #journal-detail{max-width:800px}
+.editorial-journal .archive-item{padding:18px 0}
+.editorial-contact .contact-hero{padding:40px 0 24px}
+.editorial-contact .contact-hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.editorial-contact .contact-section{padding:24px 0 48px}
+.editorial-contact .contact-guide__list>div{display:block;padding:14px 0}
+.editorial-contact .contact-guide__list b{font-size:16px;font-weight:500}
+.editorial-contact .contact-guide__list p{margin:4px 0}
+.editorial-contact .contact-form-wrap{padding:24px;border-radius:0;box-shadow:none}
+.editorial-contact .contact-form input,.editorial-contact .contact-form select,.editorial-contact .contact-form textarea{font-size:15px;border-radius:0}
+.editorial-contact .contact-submit button{font-size:14px;border-radius:0}
+@media(max-width:760px){.editorial-contact .contact-hero__inner{grid-template-columns:1fr;gap:12px}.editorial-contact .contact-form-wrap{padding:16px}.editorial-contact .contact-hero{padding:28px 0 16px}}
