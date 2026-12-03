@@ -667,3 +667,24 @@ main .renew-section{padding:48px 0}
 .pj-splash__wordmark{font-size:clamp(19px,2.4vw,32px)}
 @media(max-width:900px){.site-header__inner{gap:0}.shell{width:calc(100% - 32px)!important}.mobile-menu-overlay__nav a{font-size:16px;min-height:44px}}
 @media(max-width:620px){:root{--fs-display:26px;--fs-h1:24px;--fs-h2:20px;--fs-h3:17px;--pj-gap:16px;--section-xl:40px;--section-lg:32px}main .renew-intro,main .project-intro{padding:32px 0 24px!important}main .renew-section{padding:36px 0}.renew-card{min-height:140px;padding:20px}.archive-item{gap:10px}}
+
+/* B01 B02 editorial archive */
+.editorial-intro{padding:40px 0 24px}
+.editorial-intro h1{font-size:28px!important;margin:0 0 6px}
+.editorial-intro a{display:inline-block;margin-top:12px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.editorial-home .renew-visual img{aspect-ratio:  2.8;object-fit:cover}
+.editorial-section{padding:40px 0;border-bottom:1px solid #e5e5e5}
+.editorial-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.editorial-head h2{margin:0;font-size:22px!important}
+.editorial-head a{font-size:13px}
+.editorial-list{border-top:1px solid #222}
+.editorial-list a{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,35%);gap:20px;padding:16px 0;border-bottom:1px solid #e5e5e5;align-items:center}
+.editorial-list strong{font-size:16px;font-weight:500}
+.editorial-list span{font-size:13px;color:#555;text-align:right}
+.editorial-list a:hover{background:#f7f7f7}
+.editorial-profile{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:32px}
+.editorial-profile img{width:100%;height:auto;display:block}
+.editorial-profile .profile-description{margin:20px 0;max-width:640px}
+.editorial-profile dl{display:grid;grid-template-columns:85px minmax(0,1fr);gap:12px 20px;border-top:1px solid #ddd;padding-top:20px;font-size:15px}
+.editorial-profile dt{font-weight:500}.editorial-profile dd{margin:0}
+@media(max-width:620px){.editorial-intro{padding:28px 0 20px}.editorial-intro h1{font-size:24px!important}.editorial-section{padding:28px 0}.editorial-home .renew-visual img{aspect-ratio:1.6}.editorial-profile{grid-template-columns:1fr;gap:24px}.editorial-profile img{max-width:260px}.editorial-list a{grid-template-columns:1fr;gap:4px}.editorial-list span{text-align:left}}
