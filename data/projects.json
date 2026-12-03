@@ -1,0 +1,79 @@
+[
+  {
+    "id": "hollys",
+    "title": "할리스",
+    "category": "package editorial",
+    "summary": "패키지 · 에디토리얼",
+    "body": "",
+    "image": "",
+    "url": "case-hollys.html",
+    "status": "공개",
+    "order": 0
+  },
+  {
+    "id": "gongcha",
+    "title": "공차코리아",
+    "category": "package",
+    "summary": "브랜드 MD 패키지 디자인",
+    "body": "",
+    "image": "",
+    "url": "case-gongcha.html",
+    "status": "공개",
+    "order": 1
+  },
+  {
+    "id": "dongkook",
+    "title": "동국제약",
+    "category": "digital",
+    "summary": "브랜드 웹 콘텐츠 · 제품 상세페이지",
+    "body": "",
+    "image": "",
+    "url": "case-dongkook.html",
+    "status": "공개",
+    "order": 2
+  },
+  {
+    "id": "deloitte",
+    "title": "한국 딜로이트",
+    "category": "editorial",
+    "summary": "회사소개서 · 에디토리얼",
+    "body": "",
+    "image": "",
+    "url": "case-deloitte.html",
+    "status": "공개",
+    "order": 3
+  },
+  {
+    "id": "yonsei",
+    "title": "연세생활건강",
+    "category": "brand package",
+    "summary": "키즈텐·헬씨드 브랜드 및 패키지",
+    "body": "",
+    "image": "",
+    "url": "case-yonsei.html",
+    "status": "공개",
+    "order": 4
+  },
+  {
+    "id": "myungwon",
+    "title": "국민대학교 명원박물관",
+    "category": "brand editorial",
+    "summary": "전시 시각디자인 · 에디토리얼",
+    "body": "",
+    "image": "",
+    "url": "case-myungwon.html",
+    "status": "공개",
+    "order": 5
+  },
+  {
+    "id": "megagen",
+    "title": "메가젠 임플란트",
+    "category": "digital",
+    "summary": "심포지엄 웹 콘텐츠 · 페이지 개발",
+    "body": "",
+    "image": "",
+    "url": "case-megagen.html",
+    "status": "공개",
+    "order": 6
+  }
+]
