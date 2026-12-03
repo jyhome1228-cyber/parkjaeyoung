@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-14');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-15');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -65,8 +65,8 @@
     const introLinks = introItems.map(([href, label]) => `<a data-nav href="${href}">${label}</a>`).join('');
     nav.innerHTML = `
       <div class="site-nav__group" data-nav-group>
-        <button class="site-nav__trigger" type="button" aria-expanded="false" aria-haspopup="true">소개 <span aria-hidden="true">⌄</span></button>
-        <div class="site-nav__dropdown" role="menu">
+        <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="intro-dropdown">소개 <span aria-hidden="true">⌄</span></button>
+        <div class="site-nav__dropdown" id="intro-dropdown" inert>
           ${introLinks}
         </div>
       </div>
@@ -79,18 +79,18 @@
     const setOpen = (open) => {
       group?.classList.toggle('is-open', open);
       trigger?.setAttribute('aria-expanded', String(open));
+      const dropdown=group?.querySelector('.site-nav__dropdown'); if(dropdown)dropdown.inert=!open;
     };
     trigger?.addEventListener('click', (event) => {
       event.stopPropagation();
       setOpen(!group?.classList.contains('is-open'));
     });
-    group?.addEventListener('mouseenter', () => setOpen(true));
-    group?.addEventListener('mouseleave', () => setOpen(false));
+    group?.addEventListener('focusout', e=>{if(!group.contains(e.relatedTarget))setOpen(false)});
     document.addEventListener('click', (event) => {
       if (group && !group.contains(event.target)) setOpen(false);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape' && group?.classList.contains('is-open')) {setOpen(false);trigger?.focus();}
     });
   }
 
@@ -162,6 +162,8 @@
     const overlay = document.createElement('aside');
     overlay.className = 'mobile-menu-overlay';
     overlay.setAttribute('aria-hidden', 'true');
+    overlay.id='mobile-menu'; overlay.inert=true; toggle.setAttribute('aria-controls',overlay.id);
+    overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label','사이트 메뉴'); overlay.setAttribute('aria-modal','true');
     overlay.innerHTML = `
       <div class="mobile-menu-overlay__head">
         <a class="mobile-menu-overlay__brand" href="index.html">
@@ -187,9 +189,13 @@
       document.body.classList.add('is-menu-open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', '메뉴 닫기');
-      overlay.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-hidden', 'false'); overlay.inert=false;
+      document.querySelectorAll('main,footer,[data-header]').forEach(e=>e.inert=true); close?.focus();
     };
     const closeMenu = () => {
+      if(!document.body.classList.contains('is-menu-open'))return;
+      document.querySelectorAll('main,footer,[data-header]').forEach(e=>e.inert=false);
+      toggle.focus(); overlay.inert=true;
       document.body.classList.remove('is-menu-open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', '메뉴 열기');
@@ -203,6 +209,7 @@
     overlay.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMenu();
+      if(event.key==='Tab' && document.body.classList.contains('is-menu-open')){const links=[...overlay.querySelectorAll('a,button')];const first=links[0],last=links[links.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}
     });
     window.addEventListener('resize', () => {
       if (window.innerWidth > 900) closeMenu();
@@ -250,7 +257,7 @@
       element.dataset.sentenceBreaks = 'true';
     });
   };
-  applySentenceBreaks();
+  // Preserve authored paragraph wrapping.
 
   const hasHangul = (value = '') => /[가-힣]/.test(value);
   const splitBilingual = (value = '') => {
@@ -325,27 +332,7 @@
     }
   };
   loadBrandLogo();
-  if(path==='research-company-perception.html'||path==='research-library.html'||path==='research-bramer.html'){
-    const link=nav?.querySelector('a[href="research.html"]');
-    link?.classList.add('is-current');
-  }
-  if(path==='journal-article.html')nav?.querySelector('a[href="journal.html"]')?.classList.add('is-current');
-  if(/^project-(bramer|elevos|ninestock|90min-labs)\.html$/.test(path))nav?.querySelector('a[href="side-projects.html"]')?.classList.add('is-current');
-  if(/^case-.*\.html$/.test(path))nav?.querySelector('a[href="projects.html"]')?.classList.add('is-current');
-  const startMotion=()=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const main=document.querySelector('main');
-    main?.classList.add('pj-page-enter');
-    if(!('IntersectionObserver' in window))return;
-    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}
-    }),{threshold:0.08});
-    document.querySelectorAll('.renew-card,.renew-visual,.archive-item,.focus-card,.story-chapter').forEach(el=>{
-      if(el.hidden||el.getBoundingClientRect().top<innerHeight)return;
-      el.classList.add('pj-reveal');observer.observe(el);
-    });
-  };
-  const splash=document.getElementById('pj-splash');
-  if(splash){const observer=new MutationObserver(()=>{if(!splash.isConnected){observer.disconnect();startMotion()}});observer.observe(document.body,{childList:true})}
-  else startMotion();
+  const parentPath = /^research-.*\.html$/.test(path)?'research.html':path==='journal-article.html'?'journal.html':/^project-.*\.html$/.test(path)?'side-projects.html':/^case-.*\.html$/.test(path)?'projects.html':null;
+  if(parentPath)document.querySelectorAll('[data-nav],[data-mobile-nav]').forEach(link=>{if(link.getAttribute('href')===parentPath){link.classList.add('is-current');link.setAttribute('aria-current','location')}});
+  // Content remains visible without scroll-triggered animation.
 })();
