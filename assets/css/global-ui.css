@@ -738,3 +738,19 @@ main .renew-section{padding:48px 0}
 .side-links a{text-decoration:underline;text-underline-offset:3px}
 .project-gallery-copy:hover{background:#f7f7f7}
 @media(max-width:620px){.side-record{grid-template-columns:1fr;gap:12px;padding:20px 0}.case-meta{grid-template-columns:80px minmax(0,1fr)}}
+
+/* B09 B10 academic archive */
+.editorial-research .renew-intro{padding:40px 0 24px!important}
+.editorial-research .renew-section{padding:32px 0}
+.editorial-research .archive-item{grid-template-columns:72px minmax(0,1fr) 110px;gap:20px;padding:20px 0}
+.editorial-research .archive-item h3{font-size:18px!important;margin:0 0 6px}
+.editorial-research .archive-item h4{font-size:13px!important;margin:0 0 8px}
+.editorial-research .archive-item p{margin:8px 0;max-width:850px}
+.editorial-research .archive-item__status{text-align:right}
+.editorial-research .research-topics{border-top:1px solid #222}
+.editorial-research .research-topics .focus-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:16px 0;background:none;border:0;border-bottom:1px solid #e5e5e5;min-height:0}
+.editorial-research .research-topics h3,.editorial-research .research-topics p{margin:0}
+.editorial-research .research-meta{margin:16px 0 8px;font-size:13px!important;color:#555}
+.editorial-research .renew-intro h1{max-width:900px}
+.editorial-research .renew-section>.text-link,.editorial-research .renew-section>p>.text-link{margin-bottom:16px}
+@media(max-width:760px){.editorial-research .archive-item{display:flex;flex-direction:column;gap:6px}.editorial-research .archive-item__status{text-align:left}.editorial-research .research-topics .focus-card{grid-template-columns:1fr;gap:6px}.editorial-research .renew-section{padding:24px 0}}
