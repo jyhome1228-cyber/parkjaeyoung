@@ -724,3 +724,17 @@ main .renew-section{padding:48px 0}
 .editorial-business .business-card p{grid-column:2;margin:0;max-width:760px}
 .editorial-business .business-card__footer{grid-column:1/-1;margin:8px 0 0;padding:0;border:0;font-size:13px}
 @media(max-width:620px){.editorial-business .business-card{grid-template-columns:1fr;gap:8px;padding:20px 0}.editorial-business .business-card p{grid-column:1}}
+
+/* B07 B08 project records */
+.editorial-case .editorial-intro>a{margin:0 0 16px}
+.case-meta{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 24px;font-size:15px;border-top:1px solid #222;padding-top:20px}
+.case-meta dt{font-weight:500}.case-meta dd{margin:0}
+.case-features{list-style:none;padding:0;margin:16px 0;border-top:1px solid #222}
+.case-features li{padding:14px 0;border-bottom:1px solid #e5e5e5;font-size:15px}
+.side-records{border-top:1px solid #222;margin-bottom:48px}
+.side-record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;padding:24px 0;border-bottom:1px solid #e5e5e5}
+.side-record h2{font-size:18px!important;margin:0 0 6px}
+.side-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px}
+.side-links a{text-decoration:underline;text-underline-offset:3px}
+.project-gallery-copy:hover{background:#f7f7f7}
+@media(max-width:620px){.side-record{grid-template-columns:1fr;gap:12px;padding:20px 0}.case-meta{grid-template-columns:80px minmax(0,1fr)}}
