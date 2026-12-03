@@ -769,3 +769,19 @@ main .renew-section{padding:48px 0}
 .editorial-contact .contact-form input,.editorial-contact .contact-form select,.editorial-contact .contact-form textarea{font-size:15px;border-radius:0}
 .editorial-contact .contact-submit button{font-size:14px;border-radius:0}
 @media(max-width:760px){.editorial-contact .contact-hero__inner{grid-template-columns:1fr;gap:12px}.editorial-contact .contact-form-wrap{padding:16px}.editorial-contact .contact-hero{padding:28px 0 16px}}
+
+/* C02 consistent editorial hierarchy */
+main .editorial-intro h1{font-size:var(--fs-h1)!important}
+main .archive-item h2,main .archive-item h3,main .record__title{font-size:var(--fs-h3)!important;font-weight:500}
+main .eyebrow,main .archive-item__meta,main .archive-item__status{font-size:12px!important;font-weight:400}
+.editorial-capabilities>.section{padding:32px 0}
+.editorial-capabilities .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid #222}
+.editorial-capabilities .domain-card{display:block;padding:20px 0;border:0;border-bottom:1px solid #ddd;min-height:0;background:none}
+.editorial-capabilities .domain-card ul{font-size:15px;line-height:1.7}
+.editorial-current .current-work-intro,.editorial-partners .partners-intro{padding:40px 0 24px}
+.editorial-current .current-work-section{padding:0 0 48px}
+.editorial-current .current-work-card{padding:20px;min-height:0}
+.editorial-current .current-work-card h2{font-size:18px!important}
+.editorial-current .current-work-card h3{font-size:15px!important}
+.editorial-partners .partners-logo-section{padding:24px 0 48px}
+@media(max-width:620px){.editorial-capabilities .domain-grid{grid-template-columns:1fr}.editorial-current .current-work-intro,.editorial-partners .partners-intro{padding:28px 0 20px}}
