@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261203-9');
+  ensureStylesheet('assets/css/global-ui.css?v=20261203-10');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -331,6 +331,7 @@
   }
   if(path==='journal-article.html')nav?.querySelector('a[href="journal.html"]')?.classList.add('is-current');
   if(/^project-(bramer|elevos|ninestock|90min-labs)\.html$/.test(path))nav?.querySelector('a[href="side-projects.html"]')?.classList.add('is-current');
+  if(/^case-.*\.html$/.test(path))nav?.querySelector('a[href="projects.html"]')?.classList.add('is-current');
   const startMotion=()=>{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const main=document.querySelector('main');
