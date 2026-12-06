@@ -43,9 +43,10 @@
   @media(max-width:640px){.home-page .site-header .site-logo b{font-size:17px}}
   </style>
 <link rel="stylesheet" href="assets/css/global-ui.css?v=20261203-1">
+<noscript><style>#pj-splash{display:none!important}</style></noscript>
 </head>
 <body class="home-page">
-<div class="pj-splash" id="pj-splash" aria-label="사이트 소개">
+<div class="pj-splash" id="pj-splash" role="dialog" aria-modal="true" aria-label="사이트 소개">
   <div class="pj-splash__message" data-splash-scene><p>안녕하세요.</p><p>저는 박재영이라고 합니다.</p></div>
   <div class="pj-splash__message" data-splash-scene><p>디자인을 하고,</p><p>새로운 가능성을 연구합니다.</p></div>
   <div class="pj-splash__message" data-splash-scene><p>생각을 현실로 만드는</p><p>일을 좋아합니다.</p></div>
@@ -70,6 +71,9 @@
   const timers=[];
   const headerLogo=document.querySelector(".site-header .site-logo");
   if(headerLogo)headerLogo.style.visibility="hidden";
+  const background=[...document.querySelectorAll('header,main,footer,.pj-skip-link')];
+  background.forEach(el=>el.inert=true);
+  const skip=splash.querySelector('#pj-splash-skip');skip.focus({preventScroll:true});
   let finished=false;
   const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
   function finish(){
@@ -78,17 +82,20 @@
     if(headerLogo)headerLogo.style.visibility='visible';
     splash.classList.add('is-gone');
     document.body.style.overflow='';
+    background.forEach(el=>el.inert=false);
+    if(splash.contains(document.activeElement))headerLogo?.focus({preventScroll:true});
     setTimeout(()=>splash.remove(),850);
   }
-  splash.querySelector('#pj-splash-skip').addEventListener('click',finish);
+  skip.addEventListener('click',finish);
+  splash.addEventListener('keydown',e=>{if(e.key==='Escape')finish();if(e.key==='Tab'){e.preventDefault();skip.focus()}});
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
   document.body.style.overflow='hidden';
-  const starts=[150,1750,3350,4950];
+  const starts=[100,1200,2300,3400];
   scenes.forEach((el,i)=>{
     later(()=>el.classList.add('is-active'),starts[i]);
-    later(()=>el.classList.remove('is-active'),starts[i]+1220);
+    later(()=>el.classList.remove('is-active'),starts[i]+850);
   });
-  later(()=>word.classList.add('is-visible'),6600);
+  later(()=>word.classList.add('is-visible'),4500);
   later(()=>{
     const target=headerLogo?.querySelector('b');
     if(!target){finish();return}
@@ -101,8 +108,8 @@
     word.style.fontSize=size+'px';
     word.style.fontWeight=computed.fontWeight;
     word.style.letterSpacing=computed.letterSpacing;
-  },7300);
-  later(finish,8350);
+  },5000);
+  later(finish,6100);
 })();
 </script>
 </body>
