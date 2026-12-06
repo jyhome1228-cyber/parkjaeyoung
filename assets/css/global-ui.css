@@ -869,3 +869,13 @@ main .renew-intro p,main .renew-section p{font-size:var(--fs-body)!important}
 @media(min-width:901px) and (max-width:1100px){.site-header .site-nav{display:none}.site-header .mobile-menu-toggle{display:flex}.site-header__inner{justify-content:space-between}}
 @media(min-width:621px) and (max-width:760px){.editorial-profile{grid-template-columns:1fr}.resume-page .record{grid-template-columns:1fr}.resume-page .record__copy{grid-column:auto}}
 @media(max-width:620px){main .editorial-head h2{font-size:20px!important}.pj-splash__message p{font-size:24px!important}}
+
+/* E05 E06 readable wrapping and link affordances */
+main h1,main h2,main h3,main h4,main p,main li,main dd{word-break:keep-all;overflow-wrap:anywhere}
+main .editorial-list strong,main .archive-item h3{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+main .editorial-list span{min-width:0;overflow-wrap:anywhere}
+main .editorial-list a{align-items:start}
+main .editorial-section,main .renew-section{scroll-margin-top:80px}
+main a:focus-visible,main button:focus-visible,.site-header a:focus-visible,.site-header button:focus-visible,.mobile-menu-overlay a:focus-visible{outline:2px solid #555;outline-offset:3px}
+main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){main .editorial-list span{text-align:left}main .editorial-head{gap:12px;align-items:baseline}main .editorial-head a{flex-shrink:0}main .editorial-section{padding:24px 0}main .renew-section h2{margin-bottom:16px}}
