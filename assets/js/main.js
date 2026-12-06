@@ -14,7 +14,7 @@
     document.head.appendChild(link);
   };
   ensureStylesheet('assets/css/korean-first.css?v=20260820-2');
-  ensureStylesheet('assets/css/global-ui.css?v=20261207-20');
+  ensureStylesheet('assets/css/global-ui.css?v=20261207-21');
 
   const applyBrandSymbol = () => {
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => link.remove());
@@ -43,6 +43,9 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const header = document.querySelector('[data-header]');
+  const mainContent=document.querySelector('main');
+  if(mainContent){mainContent.id=mainContent.id||'main-content';mainContent.tabIndex=-1;const skip=document.createElement('a');skip.className='pj-skip-link';skip.href='#'+mainContent.id;skip.textContent='본문 바로가기';document.body.prepend(skip);}
+  document.querySelectorAll('main img').forEach(img=>{img.decoding='async';if(!img.hasAttribute('loading')&&img.getAttribute('fetchpriority')!=='high')img.loading='lazy'});
   const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
@@ -311,14 +314,15 @@
   });
 
   const decodeGzipBase64 = async (assetPath) => {
-    const base64 = (await (await fetch(assetPath)).text()).trim();
+    const response=await fetch(assetPath); if(!response.ok)throw Error('Logo asset unavailable');
+    const base64 = (await response.text()).trim();
     const bytes = Uint8Array.from(atob(base64), char => char.charCodeAt(0));
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     return new Response(stream).text();
   };
 
   const loadBrandLogo = async () => {
-    if (!('DecompressionStream' in window)) return;
+    if (!document.querySelector('[data-brand-logo]') || !('DecompressionStream' in window)) return;
     try {
       const svg = await decodeGzipBase64('assets/logo-data.txt');
       const image = document.querySelector('[data-brand-logo]');
