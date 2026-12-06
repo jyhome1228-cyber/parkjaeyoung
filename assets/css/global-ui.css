@@ -879,3 +879,14 @@ main .editorial-section,main .renew-section{scroll-margin-top:80px}
 main a:focus-visible,main button:focus-visible,.site-header a:focus-visible,.site-header button:focus-visible,.mobile-menu-overlay a:focus-visible{outline:2px solid #555;outline-offset:3px}
 main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:620px){main .editorial-list span{text-align:left}main .editorial-head{gap:12px;align-items:baseline}main .editorial-head a{flex-shrink:0}main .editorial-section{padding:24px 0}main .renew-section h2{margin-bottom:16px}}
+
+/* F05 home archive composition */
+.editorial-home .home-profile{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:24px}
+.home-profile-links{display:flex;gap:20px;flex-wrap:wrap}
+.home-profile-links a{margin:0}
+.home-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;padding-top:12px;padding-bottom:32px}
+.home-archive-grid>.editorial-section{min-width:0;padding:24px 0}
+.home-archive-grid .editorial-list a{grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:12px}
+.home-archive-grid .home-research{grid-column:1/-1}
+.home-archive-grid .home-journal{grid-column:1/-1}
+@media(max-width:760px){.editorial-home .home-profile{align-items:start;flex-direction:column;gap:12px}.home-archive-grid{grid-template-columns:1fr;gap:0}.home-archive-grid .editorial-list a{grid-template-columns:1fr;gap:4px}.home-archive-grid>.editorial-section{padding:20px 0}}
