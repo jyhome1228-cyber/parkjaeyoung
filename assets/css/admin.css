@@ -188,3 +188,9 @@ body,button,input,textarea,select{font-family:Pretendard,sans-serif;letter-spaci
 .admin-field input,.admin-field textarea,.admin-field select{font-size:14px}
 .admin-button:focus-visible,.admin-nav__item:focus-visible{outline:2px solid #888;outline-offset:2px}
 @media(max-width:900px){.admin-sidebar{height:auto}.admin-main{padding:20px 16px}.admin-workspace{grid-template-columns:1fr}.admin-topbar{align-items:flex-start}.admin-topbar h1{font-size:22px}.admin-note{grid-template-columns:1fr;gap:12px}}
+
+/* E01 E02 admin responsive safeguards */
+.admin-main,.admin-view,.admin-form,.admin-field,.admin-topbar__actions{min-width:0;max-width:100%}
+.admin-pane-head,.admin-editor-head,.admin-form__foot,.admin-form__buttons{flex-wrap:wrap}
+.admin-list-item strong,.admin-list-item small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:620px){.admin-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form{grid-template-columns:minmax(0,1fr)}.admin-editor-pane{padding:14px}.admin-field input,.admin-field textarea,.admin-field select{font-size:16px}.admin-topbar__actions{justify-content:flex-start}}
