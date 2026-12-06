@@ -890,3 +890,8 @@ main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 
 .home-archive-grid .home-research{grid-column:1/-1}
 .home-archive-grid .home-journal{grid-column:1/-1}
 @media(max-width:760px){.editorial-home .home-profile{align-items:start;flex-direction:column;gap:12px}.home-archive-grid{grid-template-columns:1fr;gap:0}.home-archive-grid .editorial-list a{grid-template-columns:1fr;gap:4px}.home-archive-grid>.editorial-section{padding:20px 0}}
+
+/* F07 keyboard bypass */
+.pj-skip-link{position:fixed;top:8px;left:8px;z-index:100000;background:#111;color:#fff;padding:12px 16px;transform:translateY(-150%);font-size:14px}
+.pj-skip-link:focus{transform:none;outline:2px solid #777}
+.pj-splash__skip{min-height:44px;min-width:44px}
