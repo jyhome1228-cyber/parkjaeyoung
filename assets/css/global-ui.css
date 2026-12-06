@@ -821,3 +821,29 @@ main img{max-width:100%;display:block}
 .pj-reveal,.pj-page-enter{opacity:1!important;transform:none!important;animation:none!important}
 a.renew-card:hover{transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-nav__dropdown,.mobile-menu-overlay{transition:none!important}}
+
+/* E01 E02 responsive layout safeguards */
+main,main section,main article,main figure{min-width:0}
+main img,main video,main iframe{max-width:100%}
+main pre{max-width:100%;overflow:auto}
+main a,main dd{overflow-wrap:anywhere}
+.renew-grid>*,.archive-item>*,.side-record>*,.contact-layout>*,.current-work-grid>*{min-width:0}
+.site-logo{flex-shrink:0}
+.project-filters{flex-wrap:wrap}
+@media(max-width:900px){
+.site-header__inner{display:flex;align-items:center;justify-content:space-between}
+.site-header .site-nav{display:none}
+.site-header .mobile-menu-toggle{display:flex;flex-shrink:0}
+.contact-layout{grid-template-columns:minmax(0,1fr)!important}
+.mobile-menu-overlay{max-width:100%;max-height:100dvh;overflow-y:auto}
+}
+@media(max-width:620px){
+.shell{width:calc(100% - 32px)!important}
+.renew-grid,.current-work-grid,.contact-form,.project-record-grid{grid-template-columns:minmax(0,1fr)!important}
+.contact-field,.contact-submit{min-width:0}
+.contact-submit{flex-wrap:wrap}
+.contact-form input,.contact-form textarea,.contact-form select{max-width:100%;min-width:0;font-size:16px!important}
+.project-filters button{min-height:44px}
+.editorial-list a{grid-template-columns:minmax(0,1fr);gap:4px}
+.resume-activity__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
