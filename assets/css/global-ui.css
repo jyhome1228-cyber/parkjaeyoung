@@ -847,3 +847,25 @@ main a,main dd{overflow-wrap:anywhere}
 .editorial-list a{grid-template-columns:minmax(0,1fr);gap:4px}
 .resume-activity__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* E03 E04 tablet and typography final cascade */
+.site-header .site-logo b{letter-spacing:-.03em!important}
+main h1,main h2,main h3,main h4,main p,main li,main a,main dt,main dd{letter-spacing:-.03em!important}
+main .editorial-head h2{font-size:var(--fs-h2)!important}
+main .editorial-research .archive-item h3,main .side-record h2,main .editorial-current .current-work-card h2{font-size:var(--fs-h3)!important}
+main .editorial-business .business-card h2{font-size:var(--fs-h3)!important}
+main .renew-intro p,main .renew-section p{font-size:var(--fs-body)!important}
+.pj-splash__wordmark{letter-spacing:-.03em!important;font-size:clamp(19px,2.4vw,28px)!important}
+@media(min-width:621px) and (max-width:1100px){
+:root{--fs-display:28px;--fs-h1:26px;--fs-h2:21px;--fs-h3:18px}
+.shell{width:calc(100% - 48px)!important}
+.renew-grid,.current-work-grid,.project-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editorial-profile{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px}
+.editorial-partners .partner-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.contact-layout{grid-template-columns:minmax(0,1fr)!important}
+.resume-page .record{grid-template-columns:80px minmax(0,1fr);gap:12px}
+.resume-page .record__copy{grid-column:2}
+}
+@media(min-width:901px) and (max-width:1100px){.site-header .site-nav{display:none}.site-header .mobile-menu-toggle{display:flex}.site-header__inner{justify-content:space-between}}
+@media(min-width:621px) and (max-width:760px){.editorial-profile{grid-template-columns:1fr}.resume-page .record{grid-template-columns:1fr}.resume-page .record__copy{grid-column:auto}}
+@media(max-width:620px){main .editorial-head h2{font-size:20px!important}.pj-splash__message p{font-size:24px!important}}
