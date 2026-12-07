@@ -1,0 +1,17 @@
+/* Editorial navigation — shared across public pages */
+:root{--header-height:52px}
+.site-header{height:52px;background:#fff;border-bottom:0;box-shadow:none;backdrop-filter:none}
+.site-header .site-header__inner.shell{width:min(calc(100% - 64px),1440px)!important;height:100%;border-bottom:1px solid #111;gap:24px}
+.site-header .site-logo{border:0;background:none;box-shadow:none;padding:0;text-decoration:none}
+.site-header .site-logo b{font-size:15px!important;font-weight:600!important;letter-spacing:-.03em!important}
+.site-header .site-nav{font-size:13px;gap:24px;font-weight:400}
+.site-header .site-nav a,.site-header .site-nav button{color:#111;background:transparent;transition:none;font-size:13px}
+.site-header .site-nav a:hover,.site-header .site-nav button:hover{color:#111;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.site-header .site-nav a.is-current,.site-header .site-nav button.is-current{font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.site-header .site-nav__dropdown{border:1px solid #111;box-shadow:none;border-radius:0;top:100%;left:0;transform:none;width:190px;padding:8px}
+.site-header .site-nav__dropdown a{padding:8px;line-height:1.5}
+.site-header .site-nav__dropdown a::after{display:none}
+.site-header .site-nav__trigger span{display:none}
+.site-header .site-nav__dropdown::before{display:none}
+@media(max-width:1100px){.site-header .site-header__inner.shell{width:calc(100% - 48px)!important}.mobile-menu-overlay__head{height:52px}.mobile-menu-overlay__nav a{font-size:14px!important;background:transparent}.mobile-menu-overlay__nav a:hover{color:#111;background:transparent;text-decoration:underline}}
+@media(max-width:760px){.site-header .site-header__inner.shell{width:calc(100% - 32px)!important}}
