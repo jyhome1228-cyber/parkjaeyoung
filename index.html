@@ -112,5 +112,5 @@
   later(finish,6100);
 })();
 </script>
-<script>(()=>{const cards=[...document.querySelectorAll('.portfolio-entry')];const buttons=[...document.querySelectorAll('[data-home-filter]')];buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach(c=>c.hidden=b.dataset.homeFilter!=='all'&&!c.dataset.category.split(' ').includes(b.dataset.homeFilter))}));fetch('data/projects.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{if(!Array.isArray(rows))return;cards.forEach(card=>{const item=rows.find(x=>x.id===card.dataset.projectId&&x.status==='공개');const src=item?.image||item?.gallery?.[0]?.src;if(typeof src!=='string'||!src.trim())return;let url;try{url=new URL(src,location.href)}catch{return}if(url.protocol!=='https:'&&url.origin!==location.origin)return;const img=document.createElement('img');img.alt=item.title+' 작업물';img.decoding='async';img.loading='lazy';img.onerror=()=>img.remove();img.src=url.href;card.querySelector('a').append(img)})}).catch(()=>{})})();</script></body>
+<script src="assets/js/portfolio-archive.js?v=20261207-1" defer></script></body>
 </html>
