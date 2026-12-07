@@ -903,3 +903,7 @@ main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 
 .case-navigation{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .case-navigation a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;max-width:100%}
 @media(max-width:760px){.home-archive-grid .editorial-list span{text-align:left}.case-navigation{flex-direction:column;gap:4px}.case-gallery{gap:16px}}
+
+/* H05 filter visibility */
+.project-record-grid [hidden], [data-case-gallery][hidden], .case-gallery figure[hidden]{display:none!important}
+#project-filter-status{font-size:13px!important;margin:12px 0}
