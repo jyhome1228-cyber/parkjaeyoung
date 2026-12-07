@@ -1,18 +1,18 @@
 /* Dedicated portfolio home */ 
-.home-page .portfolio-home{width:min(calc(100% - 64px),1440px);margin:0 auto;padding:20px 0 48px}
-.home-page .portfolio-toolbar{display:flex;flex-wrap:wrap;gap:8px 24px;border-bottom:1px solid #111;padding:0 0 12px;margin-bottom:24px}
-.home-page .portfolio-toolbar button{font:inherit;font-size:13px;color:#111;background:none;border:0;padding:6px 0;cursor:pointer}
-.home-page .portfolio-toolbar button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
-.home-page .portfolio-columns{columns:4;column-gap:16px}
-.home-page .portfolio-entry{break-inside:avoid;display:inline-block;width:100%;margin:0 0 28px;vertical-align:top}
-.home-page .portfolio-entry[hidden]{display:none!important}
-.home-page .portfolio-entry a{display:block;color:#111;text-decoration:none;background:none}
-.home-page .portfolio-entry h2{font-size:15px!important;font-weight:600!important;margin:0 0 5px;line-height:1.4!important}
-.home-page .portfolio-entry p{font-size:13px!important;margin:0 0 10px;line-height:1.5}
-.home-page .portfolio-entry img{display:block;width:100%;height:auto;border:0;border-radius:0}
-.home-page .portfolio-entry a:hover h2{text-decoration:underline;text-underline-offset:3px}
-.home-page .portfolio-entry a:hover{color:#111;background:none;transform:none}
-.home-page .portfolio-entry a:focus-visible{outline:1px solid #111;outline-offset:4px}
-@media(max-width:1100px){.home-page .portfolio-columns{columns:3}.home-page .portfolio-home{width:calc(100% - 48px)}}
-@media(max-width:760px){.home-page .portfolio-columns{columns:2}.home-page .portfolio-home{width:calc(100% - 32px)}}
-@media(max-width:480px){.home-page .portfolio-columns{columns:1}.home-page .portfolio-entry{margin-bottom:24px}}
+:is(.home-page,.portfolio-page) .portfolio-home{width:min(calc(100% - 64px),1440px);margin:0 auto;padding:20px 0 48px}
+:is(.home-page,.portfolio-page) .portfolio-toolbar{display:flex;flex-wrap:wrap;gap:8px 24px;border-bottom:1px solid #111;padding:0 0 12px;margin-bottom:24px}
+:is(.home-page,.portfolio-page) .portfolio-toolbar button{font:inherit;font-size:13px;color:#111;background:none;border:0;padding:6px 0;cursor:pointer}
+:is(.home-page,.portfolio-page) .portfolio-toolbar button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+:is(.home-page,.portfolio-page) .portfolio-columns{columns:4;column-gap:16px}
+:is(.home-page,.portfolio-page) .portfolio-entry{break-inside:avoid;display:inline-block;width:100%;margin:0 0 28px;vertical-align:top}
+:is(.home-page,.portfolio-page) .portfolio-entry[hidden]{display:none!important}
+:is(.home-page,.portfolio-page) .portfolio-entry a{display:block;color:#111;text-decoration:none;background:none}
+:is(.home-page,.portfolio-page) .portfolio-entry h2{font-size:15px!important;font-weight:600!important;margin:0 0 5px;line-height:1.4!important}
+:is(.home-page,.portfolio-page) .portfolio-entry p{font-size:13px!important;margin:0 0 10px;line-height:1.5}
+:is(.home-page,.portfolio-page) .portfolio-entry img{display:block;width:100%;height:auto;border:0;border-radius:0}
+:is(.home-page,.portfolio-page) .portfolio-entry a:hover h2{text-decoration:underline;text-underline-offset:3px}
+:is(.home-page,.portfolio-page) .portfolio-entry a:hover{color:#111;background:none;transform:none}
+:is(.home-page,.portfolio-page) .portfolio-entry a:focus-visible{outline:1px solid #111;outline-offset:4px}
+@media(max-width:1100px){:is(.home-page,.portfolio-page) .portfolio-columns{columns:3}:is(.home-page,.portfolio-page) .portfolio-home{width:calc(100% - 48px)}}
+@media(max-width:760px){:is(.home-page,.portfolio-page) .portfolio-columns{columns:2}:is(.home-page,.portfolio-page) .portfolio-home{width:calc(100% - 32px)}}
+@media(max-width:480px){:is(.home-page,.portfolio-page) .portfolio-columns{columns:1}:is(.home-page,.portfolio-page) .portfolio-entry{margin-bottom:24px}}
