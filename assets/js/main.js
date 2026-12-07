@@ -101,7 +101,7 @@
 
   const renderResumeMedia = () => {
     if (path !== 'resume.html' || document.querySelector('.resume-media-hero')) return;
-    ensureStylesheet('assets/css/resume-media.css?v=20260821-2');
+    ensureStylesheet('assets/css/resume-media.css?v=20261207-1');
 
     const main = document.querySelector('.resume-page main');
     if (!main) return;
