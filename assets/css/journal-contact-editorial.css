@@ -1,0 +1,26 @@
+/* I09 journal and contact */
+:is(.editorial-journal,.editorial-contact) .shell{width:min(calc(100% - 64px),1440px)!important}
+.editorial-journal .renew-intro,.editorial-journal .renew-section{padding:24px 0!important}
+.editorial-journal h1,.editorial-contact h1{font-size:24px!important;line-height:1.4!important}
+.editorial-journal .journal-filter{display:flex;gap:24px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:12px}
+.editorial-journal .journal-filter button{font-size:13px;border:0;background:transparent;color:#111;padding:4px 0;cursor:pointer}
+.editorial-journal .journal-filter button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.editorial-journal .archive-item{display:grid;grid-template-columns:100px minmax(0,1fr) 100px;gap:20px;padding:16px 0;border-bottom:1px solid #ddd;background:none;color:#111}
+.editorial-journal .archive-item h3{font-size:15px!important;margin:0 0 6px}
+.editorial-journal .archive-item p,.editorial-journal .archive-item span{font-size:13px!important}
+.editorial-journal .archive-item:hover{background:none;color:#111}
+.editorial-journal .archive-item:hover h3{text-decoration:underline}
+#journal-detail{max-width:780px;margin:24px auto 0!important}
+#journal-detail p,#journal-detail .journal-body{font-size:15px;line-height:1.85}
+#journal-detail .journal-body{margin-top:24px;white-space:pre-wrap;overflow-wrap:anywhere}
+.editorial-contact .contact-hero,.editorial-contact .contact-section{padding:24px 0!important}
+.editorial-contact .contact-hero__inner{display:grid;grid-template-columns:1fr 3fr;gap:24px}
+.editorial-contact .contact-hero__copy p,.editorial-contact .contact-hero__copy a{font-size:15px!important}
+.editorial-contact .contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px;border-top:1px solid #111;padding-top:20px}
+.editorial-contact .contact-guide,.editorial-contact .contact-form-wrap{background:none;border:0;box-shadow:none;padding:0}
+.editorial-contact .contact-form-head h2{font-size:16px!important}
+.editorial-contact .contact-guide p,.editorial-contact .contact-guide b,.editorial-contact .contact-form-head span,.editorial-contact .contact-field label{font-size:13px!important}
+.editorial-contact .contact-field input,.editorial-contact .contact-field select,.editorial-contact .contact-field textarea{border:1px solid #bbb;border-radius:0;background:#fff;font-size:14px;box-shadow:none}
+.editorial-contact .contact-submit button{border-radius:0;background:#111;color:#fff;font-size:13px;box-shadow:none}
+@media(max-width:1100px){:is(.editorial-journal,.editorial-contact) .shell{width:calc(100% - 48px)!important}}
+@media(max-width:760px){:is(.editorial-journal,.editorial-contact) .shell{width:calc(100% - 32px)!important}.editorial-contact .contact-layout,.editorial-contact .contact-hero__inner,.editorial-journal .archive-item{grid-template-columns:1fr;gap:12px}.editorial-contact .contact-form{grid-template-columns:1fr}.editorial-contact .contact-field input,.editorial-contact .contact-field select,.editorial-contact .contact-field textarea{font-size:16px!important}}
