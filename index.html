@@ -39,7 +39,7 @@
   @media(max-width:640px){.pj-splash__message p{font-size:clamp(23px,6vw,30px)}.pj-splash__skip{right:16px;bottom:16px}}
   @media(prefers-reduced-motion:reduce){.pj-splash *{transition:none!important}}
 .home-page .site-header .site-logo{display:inline-flex;align-items:center;gap:0;text-decoration:none;white-space:nowrap}
-  .home-page .site-header .site-logo b{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:19px;font-weight:600;letter-spacing:-.045em;line-height:1.2;color:#111}
+  .home-page .site-header .site-logo b{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1.2;color:#111}
   @media(max-width:640px){.home-page .site-header .site-logo b{font-size:17px}}
   </style>
 <link rel="stylesheet" href="assets/css/global-ui.css?v=20261203-1">
@@ -74,7 +74,7 @@
   const background=[...document.querySelectorAll('header,main,footer,.pj-skip-link')];
   background.forEach(el=>el.inert=true);
   const skip=splash.querySelector('#pj-splash-skip');skip.focus({preventScroll:true});
-  let finished=false;
+  let finished=false;let keyboardDismissed=false;
   const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
   function finish(){
     if(finished)return;finished=true;
@@ -83,11 +83,11 @@
     splash.classList.add('is-gone');
     document.body.style.overflow='';
     background.forEach(el=>el.inert=false);
-    if(splash.contains(document.activeElement))headerLogo?.focus({preventScroll:true});
+    if(splash.contains(document.activeElement)){if(keyboardDismissed)document.querySelector('main')?.focus({preventScroll:true});else document.activeElement.blur();}
     setTimeout(()=>splash.remove(),850);
   }
-  skip.addEventListener('click',finish);
-  splash.addEventListener('keydown',e=>{if(e.key==='Escape')finish();if(e.key==='Tab'){e.preventDefault();skip.focus()}});
+  skip.addEventListener('click',e=>{keyboardDismissed=e.detail===0;finish()});
+  splash.addEventListener('keydown',e=>{if(e.key==='Escape'){keyboardDismissed=true;finish();}if(e.key==='Tab'){e.preventDefault();skip.focus()}});
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
   document.body.style.overflow='hidden';
   const starts=[100,1200,2300,3400];
