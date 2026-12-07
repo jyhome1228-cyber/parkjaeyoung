@@ -907,3 +907,20 @@ main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 
 /* H05 filter visibility */
 .project-record-grid [hidden], [data-case-gallery][hidden], .case-gallery figure[hidden]{display:none!important}
 #project-filter-status{font-size:13px!important;margin:12px 0}
+
+/* Home visual refinement from actual desktop review */
+.site-header .site-logo{border:0;box-shadow:none;background:transparent;text-decoration:none}
+.site-header .site-logo:not(:focus-visible){outline:none}
+.site-nav>a:hover,.site-nav__trigger:hover,.site-nav__dropdown a:hover{color:inherit;background:transparent}
+.site-nav a:hover::after,.site-nav__group:hover .site-nav__trigger::after{transition:none}
+.editorial-list a:hover,.project-gallery-copy:hover{background:transparent}
+.editorial-home .home-profile{justify-content:flex-start;align-items:baseline;gap:32px;padding:32px 0 24px}
+.editorial-home .home-profile-links{gap:16px}
+.editorial-home .home-profile-links a{text-decoration:none}
+.editorial-home .home-profile-links a:hover{text-decoration:underline;color:inherit}
+.editorial-home .renew-visual img{width:100%;height:auto;max-height:none;aspect-ratio:3.2;object-fit:cover;object-position:center 55%}
+.home-archive-grid{gap:0 48px;padding-top:20px}
+.home-archive-grid .editorial-list a{border-bottom:0;padding:10px 0}
+.home-archive-grid .editorial-list span{color:#444}
+.home-archive-grid .editorial-head{margin-bottom:12px}
+@media(max-width:760px){.editorial-home .home-profile{align-items:start;gap:12px;padding:24px 0 20px}.editorial-home .renew-visual img{aspect-ratio:auto;object-fit:contain}.home-archive-grid{gap:0}}
