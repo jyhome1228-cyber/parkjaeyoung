@@ -866,7 +866,7 @@ main .renew-intro p,main .renew-section p{font-size:var(--fs-body)!important}
 .resume-page .record{grid-template-columns:80px minmax(0,1fr);gap:12px}
 .resume-page .record__copy{grid-column:2}
 }
-@media(min-width:1101px) and (max-width:1100px){.site-header .site-nav{display:none}.site-header .mobile-menu-toggle{display:flex}.site-header__inner{justify-content:space-between}}
+
 @media(min-width:621px) and (max-width:760px){.editorial-profile{grid-template-columns:1fr}.resume-page .record{grid-template-columns:1fr}.resume-page .record__copy{grid-column:auto}}
 @media(max-width:620px){main .editorial-head h2{font-size:20px!important}.pj-splash__message p{font-size:24px!important}}
 
@@ -895,3 +895,11 @@ main .text-link:hover,main .editorial-list a:hover strong,main .archive-item h3 
 .pj-skip-link{position:fixed;top:8px;left:8px;z-index:100000;background:#111;color:#fff;padding:12px 16px;transform:translateY(-150%);font-size:14px}
 .pj-skip-link:focus{transform:none;outline:2px solid #777}
 .pj-splash__skip{min-height:44px;min-width:44px}
+
+/* H04 responsive gallery and navigation */
+.case-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.case-gallery figure{margin:0;min-width:0}
+.case-gallery img{display:block;width:100%;height:auto}
+.case-navigation{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.case-navigation a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;max-width:100%}
+@media(max-width:760px){.home-archive-grid .editorial-list span{text-align:left}.case-navigation{flex-direction:column;gap:4px}.case-gallery{gap:16px}}
