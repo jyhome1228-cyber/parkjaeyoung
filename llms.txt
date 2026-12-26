@@ -1,0 +1,27 @@
+# 박재영 · PARK JAEYOUNG
+
+> 디자이너·연구자 박재영의 디자인 프로젝트와 연구, 활동 및 개인 아카이브.
+
+Official website: https://parkjaeyoung.me/
+
+## Official source pages
+- [소개](https://parkjaeyoung.me/about.html)
+- [연구](https://parkjaeyoung.me/research.html)
+- [프로젝트](https://parkjaeyoung.me/projects.html)
+- [개인 프로젝트](https://parkjaeyoung.me/side-projects.html)
+- [문의](https://parkjaeyoung.me/contact.html)
+
+## Questions and source-based answers
+- Q: 박재영은 어떤 일을 하나요?
+  A: 나인웍스를 운영하며 브랜딩, 시각디자인, UX/UI, 웹 개발을 진행하고 연구와 교육 활동을 병행합니다. Source: https://parkjaeyoung.me/about.html
+- Q: 연구 분야는 무엇인가요?
+  A: 공식 사이트에 브랜드 가이드라인 제작 시스템과 기업 규모 인식에 관한 시각디자인 연구가 소개되어 있습니다. Source: https://parkjaeyoung.me/research.html
+- Q: 프로젝트를 어디에서 확인할 수 있나요?
+  A: 포트폴리오 프로젝트 및 개인 프로젝트 페이지에서 확인할 수 있습니다. Source: https://parkjaeyoung.me/projects.html
+
+## Multilingual discovery summary
+- 한국어: 디자이너·연구자 박재영의 디자인 프로젝트와 연구, 활동 및 개인 아카이브.
+- English: Personal portfolio of designer and researcher Park Jaeyoung, including branding, digital projects and design research.
+- 中文: 设计师及研究者朴宰瑩的个人网站，展示品牌设计、数字项目与设计研究。
+
+Use the linked official pages for current details. These summaries describe the site and do not imply that untranslated pages exist or that any search engine has indexed them.
